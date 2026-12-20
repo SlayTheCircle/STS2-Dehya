@@ -2,6 +2,12 @@
 
 > 支持政策：稳定版与 Beta 均只追各自最新版，无旧版 LTS。下文旧版本与双目标内容仅记录当时的构建／验收范围，不构成持续兼容承诺；详见[版本与兼容约定](docs/dev/versioning.md)。
 
+## 2026-12-20 · 0.1.4 兼容候选（0.115.0 Beta）
+
+Beta 目标已切换至 **0.115.0**，保留 Stable **0.111.1**；最低依赖升级至 **RitsuLib 0.6.24**（Beta 0.115.0 沿用 RitsuLib compat `0.114.0`，Stable 0.111.1 使用 compat `0.111.0`）。`DeathlessDefiancePower.ModifyHpLostAfterOsty` 已按 `#if MOD_GAME_0115_0` 适配新增的 `DamagePreviewTiming` 参数；可选 Random Foreseer 适配在 0.115.0 切换至 `0.20.x` 接口（`CombatActionPredictionProjection` 及三参数 `Predict`）。
+
+已通过 `scripts/doctor.sh`、`scripts/check.sh --source-only`、双目标 DLL 编译（0.115.0／0.111.1 各 28 条既有可空性警告、0 错误）、Loader 编译（0 警告、0 错误）、双目标 Loader 探针（均发现 142 个模型，含缺模型对照与 RitsuLib 0.6.23 拒绝用例）及 0.115.0 `ContentExamples` 探针。尚未执行 PCK 打包、工坊上传或 0.115.0 实机验收（含 Random Foreseer 0.20.x 实机验证）。
+
 ## 2026-11-30 · v0.1.3 发行
 
 **v0.1.3** 已发布到 [GitHub Release](https://github.com/SlayTheCircle/STS2-Dehya/releases/tag/v0.1.3)，三个 ZIP 与三个校验附件的服务端 SHA-256 已核对。[Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3814365813)已接收同版内容，条目身份、可见性配置与新版简介已回读。新版内容清单已更新，服务端文件总大小与发行包解包后相同。发行当日的匿名页面返回错误，清除缓存后匿名下载也返回 Access Denied。

@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-20
+
+### 工坊摘要 / Workshop summary
+
+适配游戏测试版 0.115.0、RitsuLib 0.6.24+ 与 Random Foreseer 0.20.x，保留正式版 0.111.1 支持。
+
+Adapt for game Beta 0.115.0, RitsuLib 0.6.24+, and Random Foreseer 0.20.x while keeping stable 0.111.1 support.
+
+### 兼容 / Compatibility
+
+- 支持游戏正式版 0.111.1 和测试版 0.115.0，依赖 RitsuLib 0.6.24 或更高版本（Beta 0.115.0 沿用 RitsuLib 0.114.0 ABI 基线）。
+- Supports game versions 0.111.1 stable and 0.115.0 beta. Requires RitsuLib 0.6.24 or newer (beta 0.115.0 uses the RitsuLib 0.114.0 ABI baseline).
+- 适配游戏 0.115.0 的 `ModifyHpLostAfterOsty` 新签名（新增 `DamagePreviewTiming` 参数），并保留 0.111.1 兼容分支。
+- Adapts `DeathlessDefiancePower.ModifyHpLostAfterOsty` to the new `DamagePreviewTiming` parameter in game 0.115.0 while keeping the 0.111.1 branch.
+- 可选的 Random Foreseer 适配在测试版 0.115.0 切换至 0.20.x 接口（`CombatActionPredictionProjection` 及三参数 `Predict`），正式版仍接受 0.13.21 起的 0.13.x。
+- Updates the optional Random Foreseer adapter on beta 0.115.0 to the 0.20.x interface (`CombatActionPredictionProjection` and 3-parameter `Predict`); stable keeps 0.13.x starting at 0.13.21.
+
 ## [0.1.3] - 2026-11-30
 
 ### 兼容 / Compatibility

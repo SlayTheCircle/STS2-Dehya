@@ -21,7 +21,11 @@ public sealed class DeathlessDefiancePower : DehyaPowerBase
 
     public override PowerStackType StackType => PowerStackType.Single;
 
+#if MOD_GAME_0115_0
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
+#else
     public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+#endif
     {
         if (!CombatManager.Instance.IsInProgress || target != base.Owner || amount <= 0m || !props.HasFlag(ValueProp.Unblockable))
         {
